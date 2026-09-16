@@ -2,6 +2,11 @@
 - **首选**：始终优先使用 PowerShell 7 (`pwsh`) 执行命令。
 - **降级**：若遇到兼容性问题（如旧模块、COM 对象等），可回退到 Windows PowerShell 5.1 (`powershell.exe`)，但必须在输出中说明原因。
 
+## 系统可用工具
+
+- **文件查找**: 可以使用 `fd` 代替 `find`，语法更简洁。
+- **文本搜索**: 可以使用 `rg` 代替 `grep`，速度更快。
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
