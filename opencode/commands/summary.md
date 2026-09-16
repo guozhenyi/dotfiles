@@ -18,6 +18,8 @@ agent: build
    # <需求主题>
 
    > 更新日期：YYYY-MM-DD
+   > 版本：v0.1（YYYY-MM-DD）
+   > 版本：v0.2（YYYY-MM-DD，新增 xxx、修正 xxx等）
 
    ## 背景与目标
    一两句话。
