@@ -1,19 +1,21 @@
 ---
-name: git-commit
+name: git-commit-strict
 description: |
-  根据已暂存的 Git 变更生成中文 Conventional Commits 提交信息，并直接执行 git commit。
-  Use this skill when the user says "提交"、"生成提交信息"、"提交暂存的改动"、"commit"，
-  or asks to turn staged changes into a commit. 触发短语包括：提交、生成 commit message、
-  提交暂存的文件、commit these changes、把改动提交上去。
+  根据已暂存的 Git 变更生成中文 Conventional Commits 提交信息，并直接执行 git commit（含完整校验步骤）。
+  Use this skill when the user explicitly asks for a formal/checked commit: "完整校验"、"严格提交"、"正式提交"，
+  或明确要求在提交前做暂存区自洽性校验、类型检查、构建等把关步骤。
+  触发短语包括：严格提交、完整校验后提交、正式提交。
+  默认不走本技能：用户只说"提交"/"commit"而没有特别说明时，改用 git-commit-fast 技能；
+  只在正文列出变更要点的快速提交用 git-commit-fast-body 技能。
   Do NOT use for: 只看 diff 不提交、revert 撤销提交、amend 改上一条提交、push 推送远端、
   以及与 git 提交无关的编码或写作请求。
 descriptions:
-  zh-Hans: "根据已暂存的 Git 变更生成中文提交信息，并直接执行提交。"
+  zh-Hans: "严格提交：校验暂存区后生成中文提交信息并提交；仅在明确要求完整校验时使用。"
 displayNames:
-  zh-Hans: "Git 提交"
+  zh-Hans: "严格提交（完整校验）"
 ---
 
-# Git Commit
+# Git Commit Strict
 
 把已暂存的变更转成一条可读的中文提交信息，并真的落库。
 

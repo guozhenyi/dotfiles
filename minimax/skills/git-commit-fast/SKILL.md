@@ -2,14 +2,15 @@
 name: git-commit-fast
 description: |
   读取 Git 暂存区内容，生成一句中文 Conventional Commits 标题并直接执行 git commit，不写正文要点、不做任何额外校验。
+  这是 git 提交的默认技能：用户只提到提交 / commit 而没有特别说明时，选本技能。
   Use this skill when the user wants a quick, minimal commit: "快速提交"、"直接提交"、"简单提交"、"只写标题"、
-  "不用写要点"、"别检查直接提交"，或明确表示只想尽快把暂存内容提交掉。
-  Do NOT use for: 需要在正文列出变更要点的提交（改用 git-commit-fast-body 技能）、需要完整校验的正式提交（改用 git-commit 技能）、
+  "不用写要点"、"别检查直接提交"，或明确表示只想尽快把暂存内容提交掉；也用于用户只说"提交"/"commit"而未指明提交信息形态的默认情形。
+  Do NOT use for: 需要在正文列出变更要点的提交（改用 git-commit-fast-body 技能）、需要完整校验的正式提交（改用 git-commit-strict 技能）、
   只查看 diff 不提交、revert / amend 上一条提交、push 推送远端，以及与 git 提交无关的编码或写作请求。
 descriptions:
-  zh-Hans: "快速提交：读暂存区 → 生成中文提交标题 → 直接 git commit，不写正文要点、不做额外检查。"
+  zh-Hans: "默认提交方式：读暂存区 → 生成中文提交标题 → 直接 git commit，不写正文要点、不做额外检查。"
 displayNames:
-  zh-Hans: "快速提交（仅标题）"
+  zh-Hans: "默认提交（仅标题）"
 ---
 
 # Git Commit Fast
@@ -52,7 +53,7 @@ displayNames:
 
 - 暂存区为空 → 不执行提交，说明暂存区为空并请用户先暂存改动；不擅自 `git add -A`。
 - pre-commit 钩子失败 → 如实转述钩子输出，不擅自用 `--no-verify` 绕过。
-- 本技能不做的检查：暂存区自洽性校验、类型检查或构建、提交后二次验证。需要这些请走 git-commit 技能。
+- 本技能不做的检查：暂存区自洽性校验、类型检查或构建、提交后二次验证。需要这些请走 git-commit-strict 技能。
 - 需要在正文列出变更要点时，改用 git-commit-fast-body 技能。
 
 ## Windows (win32) platform notes

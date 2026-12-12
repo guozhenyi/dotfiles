@@ -2,12 +2,13 @@
 name: git-commit-fast-body
 description: |
   读取 Git 暂存区内容，生成中文 Conventional Commits 标题并在正文列出变更要点，然后直接执行 git commit，全程不做任何额外校验。
-  Use this skill when the user wants a quick commit 且要在正文把改动逐条列出来: "快速提交"、"直接提交"、
-  "带要点提交"、"把改动列出来"、"详细一点的提交信息"。
-  Do NOT use for: 只想要一行标题、不要正文要点的极简提交（改用 git-commit-fast 技能）、需要完整校验的正式提交（改用 git-commit 技能）、
+  Use this skill when the user wants a quick commit 且明确要在正文把改动逐条列出来: "带要点提交"、"把改动列出来"、
+  "详细一点的提交信息"、"提交并列出要点"。
+  注意：用户只说"提交"/"commit"/"快速提交"/"直接提交"而没有点名要点时，默认走 git-commit-fast 技能，不走本技能。
+  Do NOT use for: 只想要一行标题、不要正文要点的极简提交（改用 git-commit-fast 技能）、需要完整校验的正式提交（改用 git-commit-strict 技能）、
   只查看 diff 不提交、revert / amend 上一条提交、push 推送远端，以及与 git 提交无关的编码或写作请求。
 descriptions:
-  zh-Hans: "快速提交（带要点）：读暂存区 → 生成中文标题与要点列表 → 直接 git commit，不做额外检查。"
+  zh-Hans: "带要点提交：读暂存区 → 生成中文标题与要点列表 → 直接 git commit，不做额外检查。"
 displayNames:
   zh-Hans: "快速提交（带要点）"
 ---
@@ -65,7 +66,7 @@ displayNames:
 
 - 暂存区为空 → 不执行提交，说明暂存区为空并请用户先暂存改动；不擅自 `git add -A`。
 - pre-commit 钩子失败 → 如实转述钩子输出，不擅自用 `--no-verify` 绕过。
-- 本技能不做的检查：暂存区自洽性校验、类型检查或构建、提交后二次验证。需要这些请走 git-commit 技能。
+- 本技能不做的检查：暂存区自洽性校验、类型检查或构建、提交后二次验证。需要这些请走 git-commit-strict 技能。
 - 只要一行标题、不要正文要点时，改用 git-commit-fast 技能。
 
 ## Windows (win32) platform notes
