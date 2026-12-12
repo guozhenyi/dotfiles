@@ -1,7 +1,6 @@
 ---
 description: 根据暂存区内容生成中文 commit msg 并提交
 agent: build
-#model: opencode/deepseek-v4-flash-free
 ---
 
 查看已暂存的文件变更，参考如下命令：

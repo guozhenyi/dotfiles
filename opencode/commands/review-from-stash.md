@@ -1,7 +1,6 @@
 ---
 description: 审查暂存区代码，报告问题但不修改
 agent: plan
-#model: opencode/deepseek-v4-flash-free
 ---
 
 查看已暂存的文件变更，参考如下命令：
